@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "816638163854",
+    "project_id": "pulsepetia",
+    "storage_bucket": "pulsepetia.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:816638163854:android:ccf03c787cb0d346d102df",
+        "android_client_info": {
+          "package_name": "com.proyecto.petpulseia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtTn_BkXmEWkvl1c1zlWTduI_Ec9QEVM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

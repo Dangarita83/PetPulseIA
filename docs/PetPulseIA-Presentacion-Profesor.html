@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>PetPulse IA — Presentación</title>
+  <style>
+    @page { size: A4 landscape; margin: 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #1a1a1a;
+      margin: 0;
+      background: #fff;
+    }
+    .slide {
+      page-break-after: always;
+      min-height: 175mm;
+      padding: 4mm 2mm;
+    }
+    .slide:last-child { page-break-after: auto; }
+    h1 { font-size: 32pt; margin: 0 0 8pt; color: #0d6e4f; }
+    h2 { font-size: 22pt; margin: 0 0 12pt; color: #0d6e4f; border-bottom: 2px solid #0d6e4f; padding-bottom: 6pt; }
+    h3 { font-size: 14pt; margin: 12pt 0 6pt; color: #333; }
+    p, li { font-size: 11pt; line-height: 1.45; }
+    .subtitle { font-size: 14pt; color: #444; margin-bottom: 12pt; }
+    .muted { color: #666; font-size: 10pt; }
+    .stats { display: flex; gap: 16pt; margin: 16pt 0; }
+    .stat { flex: 1; border: 1px solid #ccc; border-radius: 6pt; padding: 10pt; text-align: center; }
+    .stat strong { display: block; font-size: 20pt; color: #0d6e4f; }
+    .stat span { font-size: 9pt; color: #555; }
+    .cols { display: flex; gap: 14pt; }
+    .col { flex: 1; }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 6pt;
+      padding: 10pt 12pt;
+      margin-bottom: 10pt;
+    }
+    .card h3 { margin-top: 0; }
+    ul { margin: 6pt 0; padding-left: 18pt; }
+    li { margin-bottom: 4pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 8pt 0; }
+    th, td { border: 1px solid #ccc; padding: 6pt 8pt; text-align: left; vertical-align: top; }
+    th { background: #e8f5f0; color: #0d4d38; }
+    .callout {
+      background: #f0f7f4;
+      border-left: 4pt solid #0d6e4f;
+      padding: 10pt 12pt;
+      margin: 12pt 0;
+      font-size: 10pt;
+    }
+    .callout.warn { background: #fff8e6; border-color: #c9a000; }
+    .footer { margin-top: auto; font-size: 9pt; color: #888; }
+    .slide-num { float: right; font-size: 9pt; color: #999; }
+  </style>
+</head>
+<body>
+
+<section class="slide">
+  <span class="slide-num">1 / 10</span>
+  <h1>PetPulse IA</h1>
+  <p class="subtitle">Aplicación móvil de bienestar y salud preventiva para mascotas</p>
+  <p>Registro diario, expediente médico, inteligencia artificial (Groq) y recordatorios — interfaz en español.</p>
+  <div class="stats">
+    <div class="stat"><strong>5</strong><span>Pestañas principales</span></div>
+    <div class="stat"><strong>15+</strong><span>Funciones con IA</span></div>
+    <div class="stat"><strong>Android</strong><span>Kotlin + Compose</span></div>
+  </div>
+  <div class="callout">Presentación para demostración académica. Los datos de IA son orientativos; no sustituyen diagnóstico veterinario.</div>
+</section>
+
+<section class="slide">
+  <span class="slide-num">2 / 10</span>
+  <h2>Problema y solución</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Problema</h3>
+        <ul>
+          <li>El dueño olvida vacunas, medicación y controles</li>
+          <li>La información médica está dispersa (papel, WhatsApp, memoria)</li>
+          <li>No hay seguimiento simple de ánimo, apetito y actividad</li>
+          <li>Difícil decidir si una situación requiere veterinario urgente</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Solución PetPulse IA</h3>
+        <ul>
+          <li>Bitácora diaria estructurada por mascota</li>
+          <li>Expediente médico digital con exportación PDF</li>
+          <li>IA que personaliza consejos según raza, edad y registros</li>
+          <li>Recordatorios push y gamificación (XP, rachas, insignias)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="slide-num">3 / 10</span>
+  <h2>Flujo de la aplicación</h2>
+  <p class="muted">Recorrido típico desde la primera instalación</p>
+  <table>
+    <thead><tr><th>Paso</th><th>Pantalla</th><th>Qué hace el usuario</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Login / Registro</td><td>Crea cuenta (nombre, apellido, correo). Recuperación de contraseña con Firebase</td></tr>
+      <tr><td>2</td><td>Bienvenida</td><td>Perfil de prueba o registrar nueva mascota</td></tr>
+      <tr><td>3</td><td>Registro mascota</td><td>Nombre, especie, raza, fecha nacimiento, datos médicos opcionales</td></tr>
+      <tr><td>4</td><td>Pantalla principal</td><td>5 pestañas: Inicio, Agenda, Médico, Charla, Perfil</td></tr>
+      <tr><td>5</td><td>Pantallas extra</td><td>Paseos seguros, Bitácora del día, Configuración (desde menú)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">Los datos se guardan en el dispositivo (SharedPreferences) y pueden sincronizarse con Firebase Auth / Firestore si hay conexión.</div>
+</section>
+
+<section class="slide">
+  <span class="slide-num">4 / 10</span>
+  <h2>Pestaña Inicio</h2>
+  <ul>
+    <li>Tarjeta de clima y alerta de paseo (temperatura, humedad, riesgo de asfalto caliente)</li>
+    <li>Asistente PetPulse: curiosidades y saludo personalizado (Groq o motor local)</li>
+    <li>Plan semanal automático con checklist; marcar tareas suma XP (+30 por tarea, bonus semana completa)</li>
+    <li>Comparación semanal: vs semana anterior (ánimo, sueño, comida, actividad)</li>
+    <li>Botón ¿Es urgente? en un toque (síntoma + foto opcional)</li>
+    <li>4 sugerencias rápidas (nutrición, ejercicio, consejos, salud) con IA</li>
+    <li>Acceso rápido a Charla y a registrar el día</li>
+    <li>Insignias y progreso de mascota (nivel, XP, racha)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <span class="slide-num">5 / 10</span>
+  <h2>Agenda y bitácora diaria</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Agenda</h3>
+      <ul>
+        <li>Calendario mensual con navegación por días</li>
+        <li>Citas: consulta, vacuna, desparasitación (fecha, hora, lugar)</li>
+        <li>Importe en pesos colombianos (COP) opcional al crear cita → gastos veterinarios</li>
+        <li>Recordatorio 24 h antes si está activado</li>
+        <li>Resumen de bitácora del día seleccionado</li>
+        <li>Análisis IA del día y de la semana</li>
+        <li>Generar resumen para veterinario</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Registrar día</h3>
+      <ul>
+        <li>Ánimo, apetito, hidratación, actividad, sueño</li>
+        <li>Temperatura y notas libres</li>
+        <li>Ciclo (hembras): celo sí/no</li>
+        <li>+50 XP y actualización de racha al guardar</li>
+        <li>Notificación de confirmación si push está activo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="slide-num">6 / 10</span>
+  <h2>Pestaña Médico — Expediente completo</h2>
+  <table>
+    <thead><tr><th>Subpestaña</th><th>Funciones</th></tr></thead>
+    <tbody>
+      <tr><td>Resumen</td><td>Ficha epidemiológica por raza; resumen IA para vet; vista rápida de podómetro</td></tr>
+      <tr><td>Pasos</td><td>Pasos de hoy; gráfico 7 días; lectura clínica automática; análisis IA Groq de actividad</td></tr>
+      <tr><td>Vacunas</td><td>Lista por especie; marcar aplicadas; carnet visual (foto, tutor, sangre, microchip, vacunas)</td></tr>
+      <tr><td>Peso</td><td>Historial y gráfica de evolución; registrar peso</td></tr>
+      <tr><td>Medicación</td><td>Medicamentos activos; horarios; registro de dosis</td></tr>
+      <tr><td>Historial</td><td>Línea de tiempo clínica; antecedentes con foto adjunta</td></tr>
+      <tr><td>Gastos</td><td>Resumen mensual COP; registrar gastos; desglose por tipo</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Exportar PDF 30 días: bitácora, citas, medicación, pasos podómetro, gastos, microchip. Editar ficha: peso, sangre, vet, microchip, pasaporte, foto carnet.</p>
+</section>
+
+<section class="slide">
+  <span class="slide-num">7 / 10</span>
+  <h2>Charla IA y Paseos seguros</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Charla (triaje)</h3>
+        <ul>
+          <li>Chat con contexto de la mascota y bitácora reciente</li>
+          <li>Triaje guiado por chips de síntomas</li>
+          <li>Respuesta JSON: análisis, cuidados en casa, cuándo ir al vet</li>
+          <li>Badge de urgencia: BAJO / MEDIO / ALTO</li>
+          <li>Vaciar conversación</li>
+          <li>¿Es urgente? también desde Charla</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Paseos seguros</h3>
+        <ul>
+          <li>Clima en tiempo real y medidor de temperatura del asfalto</li>
+          <li>Recomendación preventiva IA (horario ideal de paseo)</li>
+          <li>Podómetro: Iniciar paseo con aviso legal (estimación, caminar junto al perro)</li>
+          <li>Cuenta pasos y duración (sensor del teléfono)</li>
+          <li>Pausar / finalizar → guarda en bitácora de hoy + XP</li>
+          <li>Insignia Caminante</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="slide-num">8 / 10</span>
+  <h2>Perfil, gamificación y configuración</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Perfil</h3>
+        <ul>
+          <li>Datos del tutor (editar nombre, apellido, dirección)</li>
+          <li>Nivel y XP (sube de nivel cada 4000 XP)</li>
+          <li>Racha de días y consistencia %</li>
+          <li>Galería de insignias desbloqueables</li>
+          <li>Cerrar sesión</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Insignias (ejemplos)</h3>
+        <ul>
+          <li>Primer Paseo, Semana 1, Racha 7/14</li>
+          <li>Responsable, Buen sueño, Vigilante</li>
+          <li>Dr. Owner, Pro con IA</li>
+          <li>Caminante, Plan semanal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Configuración</h3>
+        <ul>
+          <li>Notificaciones push maestras</li>
+          <li>Recordatorio diario de bitácora (hora y días)</li>
+          <li>Citas 24 h antes</li>
+          <li>Medicación mañana/noche</li>
+          <li>Vacunas por vencer (7 días)</li>
+          <li>Alertas climáticas</li>
+          <li>Modo oscuro</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn">Recordatorios usan AlarmManager y se reprograman al reiniciar el teléfono (BootReceiver).</div>
+</section>
+
+<section class="slide">
+  <span class="slide-num">9 / 10</span>
+  <h2>Tecnología y arquitectura</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Stack</h3>
+      <ul>
+        <li>Android nativo — Kotlin</li>
+        <li>UI — Jetpack Compose + Material 3</li>
+        <li>Navegación — Navigation 3</li>
+        <li>Persistencia — Kotlin Serialization + SharedPreferences</li>
+        <li>Auth — Firebase Authentication (fallback local)</li>
+        <li>Nube opcional — Cloud Firestore</li>
+        <li>IA — API Groq (LLM); motor local si no hay API key</li>
+        <li>PDF — Android PdfDocument</li>
+        <li>Sensores — podómetro (TYPE_STEP_DETECTOR)</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Cómo funciona la IA</h3>
+      <ul>
+        <li>Clave Groq en local.properties → BuildConfig</li>
+        <li>Prompts estructurados en AiPromptBuilder</li>
+        <li>Respuesta en JSON → modelos tipados</li>
+        <li>Si falla Groq o no hay red: motores LocalEngine con reglas</li>
+        <li>Contexto: mascota + últimos registros + pasos podómetro</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Funciones con inteligencia artificial (Groq)</h3>
+  <table>
+    <thead><tr><th>Módulo</th><th>Salida</th></tr></thead>
+    <tbody>
+      <tr><td>Curiosidades en Inicio</td><td>Saludo y consejos según mascota y bitácora</td></tr>
+      <tr><td>Plan semanal</td><td>Tareas con checklist; +XP al completar</td></tr>
+      <tr><td>Comparación semanal</td><td>Sueño, apetito y actividad vs semana anterior</td></tr>
+      <tr><td>¿Es urgente?</td><td>Síntoma (+ foto) → nivel de urgencia orientativo</td></tr>
+      <tr><td>Agenda</td><td>Análisis del día y de la semana</td></tr>
+      <tr><td>Resumen veterinario</td><td>PDF/listo para llevar al vet</td></tr>
+      <tr><td>Análisis de pasos</td><td>Interpretación clínica del podómetro</td></tr>
+      <tr><td>Paseos seguros</td><td>Recomendación según clima y asfalto</td></tr>
+      <tr><td>Charla / triaje</td><td>Respuestas estructuradas con badges de urgencia</td></tr>
+      <tr><td>Sugerencias rápidas</td><td>4 categorías personalizadas</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="slide-num">10 / 10</span>
+  <h2>Cierre</h2>
+  <p>PetPulse IA integra registro cotidiano, expediente médico exportable, análisis de actividad por podómetro y asistente IA en español para dueños de mascotas en Colombia.</p>
+  <div class="stats">
+    <div class="stat"><strong>Preventivo</strong><span>Enfoque</span></div>
+    <div class="stat"><strong>Español</strong><span>Interfaz completa</span></div>
+  </div>
+  <div class="callout">Demo sugerida: login → registrar paseo con podómetro → ver Pasos en Médico → preguntar en Charla → exportar PDF.</div>
+  <p class="footer">Preguntas — gracias por su atención</p>
+</section>
+
+</body>
+</html>

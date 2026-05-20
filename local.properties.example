@@ -1,0 +1,4 @@
+sdk.dir=C\:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
+
+# Obtén tu clave gratis en https://console.groq.com/keys
+groq.api.key=TU_API_KEY_GROQ_AQUI
